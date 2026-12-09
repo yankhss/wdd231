@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planeje sua visita | Trilhas dos Campos Gerais</title>
+  <meta name="description" content="Peça um roteiro para a sua trilha nos Campos Gerais e veja o que levar e como se preparar antes de sair.">
+  <meta name="author" content="Yankha">
+  <meta property="og:title" content="Planeje sua visita | Trilhas dos Campos Gerais">
+  <meta property="og:description" content="Peça um roteiro para a sua trilha nos Campos Gerais e veja o que levar e como se preparar antes de sair.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yankhss.github.io/wdd231/final/planeje.html">
+  <meta property="og:image" content="https://yankhss.github.io/wdd231/final/images/og-trilhas.jpg">
+  <meta property="og:image:alt" content="Ilustração de um mirante sobre os campos e araucárias dos Campos Gerais">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/planeje.js"></script>
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="container cabecalho-interno">
+      <a class="marca" href="index.html">
+        <img src="images/favicon.svg" alt="" width="40" height="40">
+        <span>Trilhas dos Campos Gerais</span>
+      </a>
+      <button class="menu-botao" id="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <svg class="icone-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icone-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <nav class="navegacao" aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="trilhas.html">Trilhas</a></li>
+          <li><a href="planeje.html" aria-current="page">Planeje sua visita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="container secao">
+      <h1>Planeje sua visita</h1>
+      <p>Conte qual trilha você quer fazer e quando. Com essas informações montamos um roteiro com horário de saída, o que levar e onde parar no caminho.</p>
+
+      <div class="planeje-grade">
+        <form class="formulario" id="form-planeje" action="confirmacao.html" method="get">
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" required minlength="2" maxlength="80">
+          </div>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="campo">
+            <label for="telefone">Celular (opcional)</label>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel" pattern="[0-9 \(\)\+\-]{10,16}" aria-describedby="dica-telefone">
+            <span class="dica-campo" id="dica-telefone">Com DDD, por exemplo (42) 99999-0000.</span>
+          </div>
+          <div class="campo">
+            <label for="trilha">Trilha</label>
+            <select id="trilha" name="trilha" required>
+              <option value="">Escolha uma trilha</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="data">Data da visita</label>
+            <input type="date" id="data" name="data" required>
+          </div>
+          <div class="campo">
+            <label for="grupo">Pessoas no grupo</label>
+            <input type="number" id="grupo" name="grupo" min="1" max="20" value="2" required>
+          </div>
+          <fieldset>
+            <legend>Experiência com trilhas</legend>
+            <label class="opcao"><input type="radio" name="experiencia" value="Primeira trilha" required> Primeira trilha</label>
+            <label class="opcao"><input type="radio" name="experiencia" value="Já fiz algumas"> Já fiz algumas</label>
+            <label class="opcao"><input type="radio" name="experiencia" value="Faço trilhas com frequência"> Faço trilhas com frequência</label>
+          </fieldset>
+          <div class="campo">
+            <label for="mensagem">Mensagem (opcional)</label>
+            <textarea id="mensagem" name="mensagem" rows="4" maxlength="500"></textarea>
+          </div>
+          <input type="hidden" id="carimbo" name="carimbo">
+          <button class="botao" type="submit">Enviar pedido de roteiro</button>
+        </form>
+
+        <aside aria-labelledby="titulo-levar">
+          <figure class="figura-planeje">
+            <img src="images/planeje.webp" alt="Ilustração de um cânion de arenito com um rio no fundo" width="800" height="400" loading="lazy">
+            <figcaption>Cânions como o do Guartelá têm subidas fortes na volta.</figcaption>
+          </figure>
+          <h2 id="titulo-levar">O que levar</h2>
+          <ul class="lista-check">
+            <li>Água: pelo menos 1 litro por pessoa a cada 2 horas de caminhada.</li>
+            <li>Tênis ou bota com boa aderência. Pedra molhada escorrega muito.</li>
+            <li>Protetor solar e boné. O campo tem pouca sombra.</li>
+            <li>Lanche, porque a maioria dos parques não tem restaurante.</li>
+            <li>Saco para trazer o seu lixo de volta.</li>
+          </ul>
+          <h2>Antes de sair</h2>
+          <p>Confira a previsão do tempo. Com chuva forte, rios e poços sobem rápido e várias trilhas fecham. Avise alguém sobre o seu roteiro e o horário previsto de volta.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>&copy; <span id="ano">2026</span> Yankha · WDD 231 · Ponta Grossa, Paraná</p>
+      <ul class="rodape-links">
+        <li><a href="atribuicoes.html">Atribuições</a></li>
+        <li><a href="LINK_DO_VIDEO">Vídeo de demonstração</a></li>
+      </ul>
+      <p>Última modificação: <span id="ultima-modificacao"></span></p>
+    </div>
+  </footer>
+</body>
+</html>

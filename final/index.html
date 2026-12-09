@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trilhas dos Campos Gerais | Guia de trilhas perto de Ponta Grossa</title>
+  <meta name="description" content="Guia de trilhas dos Campos Gerais do Paraná: cânions, furnas, cachoeiras e arenitos perto de Ponta Grossa, com dificuldade, distância e dicas.">
+  <meta name="author" content="Yankha">
+  <meta property="og:title" content="Trilhas dos Campos Gerais | Guia de trilhas perto de Ponta Grossa">
+  <meta property="og:description" content="Guia de trilhas dos Campos Gerais do Paraná: cânions, furnas, cachoeiras e arenitos perto de Ponta Grossa, com dificuldade, distância e dicas.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yankhss.github.io/wdd231/final/index.html">
+  <meta property="og:image" content="https://yankhss.github.io/wdd231/final/images/og-trilhas.jpg">
+  <meta property="og:image:alt" content="Ilustração de um mirante sobre os campos e araucárias dos Campos Gerais">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/inicio.js"></script>
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="container cabecalho-interno">
+      <a class="marca" href="index.html">
+        <img src="images/favicon.svg" alt="" width="40" height="40">
+        <span>Trilhas dos Campos Gerais</span>
+      </a>
+      <button class="menu-botao" id="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <svg class="icone-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icone-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <nav class="navegacao" aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="trilhas.html">Trilhas</a></li>
+          <li><a href="planeje.html">Planeje sua visita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="heroi" aria-labelledby="titulo-heroi">
+      <picture>
+        <source media="(min-width: 64em)" srcset="images/heroi-grande.webp" width="1600" height="700">
+        <img src="images/heroi-pequeno.webp" alt="Ilustração de uma pessoa num mirante de arenito olhando os campos e as araucárias" width="800" height="500" fetchpriority="high">
+      </picture>
+      <div class="heroi-texto">
+        <h1 id="titulo-heroi">Trilhas dos Campos Gerais</h1>
+        <p>Cânions, furnas, cachoeiras e arenitos a poucas horas de Ponta Grossa. Escolha a trilha pelo seu ritmo e saia preparado.</p>
+        <a class="botao botao-claro" href="trilhas.html">Ver as trilhas</a>
+      </div>
+    </section>
+
+    <section class="container secao" aria-labelledby="titulo-destaques">
+      <h2 id="titulo-destaques">Trilhas em destaque</h2>
+      <p>Três trilhas sorteadas a cada visita. Toque em "Ver detalhes" para saber o que esperar.</p>
+      <div class="grade" id="destaques">
+        <p>Carregando trilhas...</p>
+      </div>
+    </section>
+
+    <section class="container secao" aria-labelledby="titulo-numeros">
+      <h2 id="titulo-numeros">O guia em números</h2>
+      <ul class="motivos" id="numeros"></ul>
+    </section>
+
+    <section class="container secao" aria-labelledby="titulo-visita">
+      <h2 id="titulo-visita">Sua visita</h2>
+      <div class="aviso-visita" id="mensagem-visita"></div>
+    </section>
+
+    <dialog id="detalhes" class="modal" aria-labelledby="detalhes-titulo"></dialog>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>&copy; <span id="ano">2026</span> Yankha · WDD 231 · Ponta Grossa, Paraná</p>
+      <ul class="rodape-links">
+        <li><a href="atribuicoes.html">Atribuições</a></li>
+        <li><a href="LINK_DO_VIDEO">Vídeo de demonstração</a></li>
+      </ul>
+      <p>Última modificação: <span id="ultima-modificacao"></span></p>
+    </div>
+  </footer>
+</body>
+</html>

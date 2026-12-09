@@ -1,0 +1,758 @@
+/* Trilhas dos Campos Gerais - estilo único, mobile-first
+   Consultas de mídia: 40em (tablet) e 64em (computador) */
+
+:root {
+  --verde-escuro: #24402c;
+  --verde: #3d6b47;
+  --verde-claro: #e3ece0;
+  --arenito: #9c5226;
+  --arenito-claro: #f3e3d3;
+  --areia: #faf6ee;
+  --texto: #1f2a22;
+  --texto-suave: #4a564d;
+  --branco: #ffffff;
+  --borda: #d9d2c3;
+  --raio: 0.75rem;
+  --sombra: 0 2px 10px rgb(36 64 44 / 0.12);
+  --fonte-titulo: "Zilla Slab", Georgia, serif;
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--areia);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.2;
+  color: var(--verde-escuro);
+}
+
+h1 {
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  margin: 0 0 0.5rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 0 0 1rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin: 0 0 0.5rem;
+}
+
+a {
+  color: var(--verde);
+}
+
+a:hover {
+  color: var(--arenito);
+}
+
+:focus-visible {
+  outline: 3px solid var(--arenito);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}
+
+.secao {
+  padding-block: 2.5rem;
+}
+
+.pular-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.5rem 1rem;
+  background: var(--verde-escuro);
+  color: var(--branco);
+  z-index: 10;
+}
+
+.pular-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Cabeçalho e navegação ---------- */
+
+.cabecalho {
+  background: var(--verde-escuro);
+  color: var(--branco);
+}
+
+.cabecalho-interno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--branco);
+  text-decoration: none;
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.marca img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.marca:hover {
+  color: var(--arenito-claro);
+}
+
+.menu-botao {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid var(--arenito-claro);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--branco);
+  cursor: pointer;
+}
+
+.menu-botao svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.menu-botao .icone-fechar,
+.menu-botao[aria-expanded="true"] .icone-abrir {
+  display: none;
+}
+
+.menu-botao[aria-expanded="true"] .icone-fechar {
+  display: block;
+}
+
+.navegacao {
+  flex-basis: 100%;
+}
+
+.menu {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu.aberto {
+  display: block;
+}
+
+.menu a {
+  display: block;
+  padding: 0.75rem 0.5rem;
+  color: var(--branco);
+  text-decoration: none;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+}
+
+.menu a:hover {
+  background: var(--verde);
+  color: var(--branco);
+}
+
+/* wayfinding: página atual */
+.menu a[aria-current="page"] {
+  font-weight: 700;
+  color: var(--arenito-claro);
+  box-shadow: inset 4px 0 0 var(--arenito-claro);
+}
+
+/* ---------- Botões e etiquetas ---------- */
+
+.botao {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border: 2px solid var(--arenito);
+  border-radius: 999px;
+  background: var(--arenito);
+  color: var(--branco);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: #7d3f1b;
+  border-color: #7d3f1b;
+  color: var(--branco);
+}
+
+.botao-claro {
+  background: var(--branco);
+  color: var(--arenito);
+}
+
+.botao-claro:hover {
+  background: var(--arenito-claro);
+  color: #7d3f1b;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+}
+
+.etiqueta[data-nivel="Moderada"] {
+  background: #fbe9c9;
+  color: #6b4100;
+}
+
+.etiqueta[data-nivel="Difícil"] {
+  background: #f6d5cf;
+  color: #7a1f12;
+}
+
+/* ---------- Herói ---------- */
+
+.heroi {
+  position: relative;
+  background: var(--verde-escuro);
+}
+
+.heroi img {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+.heroi-texto {
+  padding: 1.5rem 1rem 2rem;
+  background: var(--verde-escuro);
+  color: var(--branco);
+}
+
+.heroi-texto h1 {
+  color: var(--branco);
+}
+
+.heroi-texto p {
+  max-width: 34rem;
+  margin: 0 0 1.25rem;
+}
+
+/* ---------- Grades e cartões ---------- */
+
+.grade {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.cartao img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.cartao-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+  padding: 1rem;
+}
+
+.cartao-corpo h2,
+.cartao-corpo h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.cartao-local {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.fatos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.25rem 1rem;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.fatos dt {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.fatos dd {
+  margin: 0 0 0.4rem;
+}
+
+.cartao-acoes {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.cartao-acoes .botao {
+  flex: 1;
+  padding-inline: 0.8rem;
+  text-align: center;
+}
+
+.botao-favorito {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  flex: 0 0 2.9rem;
+  border: 2px solid var(--borda);
+  border-radius: 50%;
+  background: var(--branco);
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+
+.botao-favorito svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.botao-favorito[aria-pressed="true"] {
+  border-color: var(--arenito);
+  color: var(--arenito);
+}
+
+.botao-favorito[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+/* ---------- Página inicial ---------- */
+
+.motivos {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.motivos li {
+  padding: 1.25rem;
+  background: var(--branco);
+  border-left: 5px solid var(--verde);
+  border-radius: var(--raio);
+}
+
+.motivos h3 {
+  margin-bottom: 0.25rem;
+}
+
+.motivos p {
+  margin: 0;
+}
+
+.aviso-visita {
+  padding: 1.25rem;
+  background: var(--arenito-claro);
+  border-radius: var(--raio);
+}
+
+.aviso-visita p {
+  margin: 0 0 0.75rem;
+}
+
+.aviso-visita p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Página de trilhas ---------- */
+
+.filtros {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.campo {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.campo label,
+.campo legend {
+  font-weight: 600;
+}
+
+select,
+input,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #8a8578;
+  border-radius: 0.5rem;
+  background: var(--branco);
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.campo-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--arenito);
+}
+
+.contagem {
+  margin: 0 0 1rem;
+  color: var(--texto-suave);
+}
+
+.vazio,
+.erro {
+  padding: 1.5rem;
+  background: var(--branco);
+  border: 2px dashed var(--borda);
+  border-radius: var(--raio);
+  text-align: center;
+}
+
+.erro {
+  border-color: #b3261e;
+  color: #7a1f12;
+}
+
+/* ---------- Modal ---------- */
+
+.modal {
+  width: min(100% - 2rem, 38rem);
+  max-height: 90vh;
+  padding: 0;
+  border: none;
+  border-radius: var(--raio);
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.35);
+  color: var(--texto);
+}
+
+.modal::backdrop {
+  background: rgb(20 30 22 / 0.7);
+}
+
+.modal img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.modal-corpo {
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.modal-corpo p {
+  margin: 0 0 1rem;
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--branco);
+  color: var(--texto);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+}
+
+.dica {
+  padding: 0.75rem 1rem;
+  background: var(--verde-claro);
+  border-radius: 0.5rem;
+}
+
+/* ---------- Formulário ---------- */
+
+.planeje-grade {
+  display: grid;
+  gap: 2rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.25rem;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.formulario fieldset {
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 0.5rem;
+}
+
+.formulario legend {
+  padding-inline: 0.3rem;
+  font-weight: 600;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.opcao input {
+  flex-shrink: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--arenito);
+}
+
+.dica-campo {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+input:user-invalid,
+select:user-invalid {
+  border: 2px solid #b3261e;
+}
+
+.lista-check {
+  padding-left: 1.2rem;
+}
+
+.lista-check li {
+  margin-bottom: 0.4rem;
+}
+
+.figura-planeje img {
+  border-radius: var(--raio);
+}
+
+.figura-planeje figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Confirmação ---------- */
+
+.resumo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.2rem;
+  max-width: 36rem;
+  padding: 1.25rem;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.resumo dt {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.resumo dd {
+  margin: 0 0 0.6rem;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+  margin-top: 2rem;
+  padding-block: 1.75rem;
+  background: var(--verde-escuro);
+  color: var(--branco);
+  font-size: 0.95rem;
+}
+
+.rodape p {
+  margin: 0 0 0.5rem;
+}
+
+.rodape a {
+  color: var(--arenito-claro);
+}
+
+.rodape-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 40em) {
+  .marca {
+    font-size: 1.3rem;
+  }
+
+  .marca img {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .motivos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filtros {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: end;
+  }
+
+  .resumo {
+    grid-template-columns: 12rem 1fr;
+  }
+
+  .resumo dd {
+    margin-bottom: 0.2rem;
+  }
+}
+
+/* ---------- Computador ---------- */
+
+@media (min-width: 64em) {
+  .menu-botao {
+    display: none;
+  }
+
+  .navegacao {
+    flex-basis: auto;
+  }
+
+  .menu,
+  .menu.aberto {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .menu a {
+    padding: 0.5rem 1rem;
+    border-top: none;
+    border-radius: 999px;
+  }
+
+  .menu a[aria-current="page"] {
+    box-shadow: none;
+    background: var(--verde);
+  }
+
+  .heroi img {
+    aspect-ratio: 16 / 7;
+  }
+
+  .heroi-texto {
+    position: absolute;
+    left: max(1rem, calc((100% - 70rem) / 2));
+    bottom: 2.5rem;
+    max-width: 32rem;
+    padding: 1.75rem;
+    border-radius: var(--raio);
+    background: rgb(36 64 44 / 0.92);
+  }
+
+  .grade {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .motivos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filtros {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .planeje-grade {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cartao {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cartao:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgb(36 64 44 / 0.18);
+  }
+}

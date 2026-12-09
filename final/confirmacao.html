@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido enviado | Trilhas dos Campos Gerais</title>
+  <meta name="description" content="Confirmação do pedido de roteiro de trilha nos Campos Gerais, com o resumo dos dados enviados.">
+  <meta name="author" content="Yankha">
+  <meta property="og:title" content="Pedido enviado | Trilhas dos Campos Gerais">
+  <meta property="og:description" content="Confirmação do pedido de roteiro de trilha nos Campos Gerais, com o resumo dos dados enviados.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yankhss.github.io/wdd231/final/confirmacao.html">
+  <meta property="og:image" content="https://yankhss.github.io/wdd231/final/images/og-trilhas.jpg">
+  <meta property="og:image:alt" content="Ilustração de um mirante sobre os campos e araucárias dos Campos Gerais">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/confirmacao.js"></script>
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="container cabecalho-interno">
+      <a class="marca" href="index.html">
+        <img src="images/favicon.svg" alt="" width="40" height="40">
+        <span>Trilhas dos Campos Gerais</span>
+      </a>
+      <button class="menu-botao" id="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <svg class="icone-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icone-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <nav class="navegacao" aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="trilhas.html">Trilhas</a></li>
+          <li><a href="planeje.html">Planeje sua visita</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="container secao">
+      <h1>Pedido enviado</h1>
+      <p id="saudacao">Carregando...</p>
+      <dl class="resumo" id="resumo"></dl>
+      <p>Vamos responder no e-mail informado em até 2 dias úteis.</p>
+      <p><a class="botao" href="trilhas.html">Voltar para as trilhas</a></p>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>&copy; <span id="ano">2026</span> Yankha · WDD 231 · Ponta Grossa, Paraná</p>
+      <ul class="rodape-links">
+        <li><a href="atribuicoes.html">Atribuições</a></li>
+        <li><a href="LINK_DO_VIDEO">Vídeo de demonstração</a></li>
+      </ul>
+      <p>Última modificação: <span id="ultima-modificacao"></span></p>
+    </div>
+  </footer>
+</body>
+</html>
