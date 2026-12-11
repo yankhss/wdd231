@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planejamento do Site | Trilhas dos Campos Gerais</title>
+  <meta name="description" content="Documento de planejamento do site Trilhas dos Campos Gerais: nome, finalidade, cenários, esquema de cores, tipografia e wireframes da página inicial.">
+  <meta name="author" content="Yankha">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="styles/planejamento.css">
+</head>
+<body>
+  <header>
+    <p class="rotulo">WDD 231 &middot; Projeto Final</p>
+    <h1>Planejamento do Site</h1>
+    <p class="subtitulo">Trilhas dos Campos Gerais: guia de trilhas perto de Ponta Grossa</p>
+  </header>
+
+  <main>
+    <section id="nome">
+      <h2>Nome do Site</h2>
+      <p class="destaque">Trilhas dos Campos Gerais</p>
+      <p>O nome diz o assunto e a região do site. Quem procura passeio na natureza perto de Ponta Grossa costuma buscar por "trilhas" e por "Campos Gerais", então o nome também ajuda nos mecanismos de busca. O logotipo é uma araucária sobre o campo, desenhada em formas simples, e também é o favicon.</p>
+      <p>Domínio (opcional): <span class="codigo">trilhascamposgerais.com.br</span></p>
+    </section>
+
+    <section id="finalidade">
+      <h2>Finalidade do Site</h2>
+      <p>O site é um guia das trilhas dos Campos Gerais do Paraná, nas cidades de Ponta Grossa, Tibagi, Jaguariaíva, Sengés e Lapa. Ele reúne 16 trilhas de cânions, furnas, cachoeiras e arenitos. Para cada uma, mostra a cidade, o local, o tipo de paisagem, a dificuldade, a distância, a duração média, uma descrição e uma dica prática. O visitante pode filtrar e ordenar as trilhas, ver os detalhes de cada uma, marcar as favoritas e pedir um roteiro pelo formulário.</p>
+
+      <h3>Páginas planejadas</h3>
+      <ul>
+        <li><strong>Início</strong> (<span class="codigo">index.html</span>): imagem principal, três trilhas sorteadas em destaque, números do guia e uma mensagem conforme a última visita.</li>
+        <li><strong>Trilhas</strong> (<span class="codigo">trilhas.html</span>): as 16 trilhas carregadas de um arquivo JSON, com filtros, ordenação, favoritas e uma janela modal de detalhes.</li>
+        <li><strong>Planeje sua visita</strong> (<span class="codigo">planeje.html</span>): formulário de pedido de roteiro e a lista do que levar.</li>
+        <li>Página de ação do formulário (<span class="codigo">confirmacao.html</span>) e página de atribuições, ligada pelo rodapé.</li>
+      </ul>
+
+      <h3>Dados</h3>
+      <p>Arquivo <span class="codigo">data/trilhas.json</span> com 16 trilhas. Cada trilha tem 11 propriedades: id, nome, cidade, local, tipo, dificuldade, distância em km, duração em minutos, descrição, dica e imagem.</p>
+    </section>
+
+    <section id="cenarios">
+      <h2>Cenários</h2>
+      <p>Perguntas de quem visita o site e que o conteúdo precisa responder:</p>
+      <ul class="cenarios">
+        <li>Vou levar crianças. Quais trilhas são fáceis e curtas?</li>
+        <li>Quero ver cachoeira. Quais trilhas da região têm uma?</li>
+        <li>Quanto tempo leva a trilha do Buraco do Padre e qual é a distância?</li>
+        <li>Preciso pagar entrada ou agendar antes de ir a Vila Velha?</li>
+        <li>O que levar para uma trilha de dia inteiro no Guartelá?</li>
+        <li>Como peço um roteiro para um grupo da minha igreja ou escola?</li>
+      </ul>
+    </section>
+
+    <section id="cores">
+      <h2>Esquema de Cores</h2>
+      <p>As cores vêm da paisagem dos Campos Gerais: o verde dos campos e das araucárias, o tom avermelhado dos arenitos e a cor clara da areia. Todos os pares de texto e fundo usados passam no nível AA de contraste da WCAG.</p>
+      <div class="paleta">
+        <figure class="cor">
+          <div class="amostra verde-escuro"></div>
+          <figcaption>
+            <span class="nome-cor">Verde-escuro</span>
+            <span class="codigo">#24402C</span>
+            Cor principal: fundo do cabeçalho, da navegação e do rodapé, e cor dos títulos sobre fundo claro.
+          </figcaption>
+        </figure>
+        <figure class="cor">
+          <div class="amostra verde"></div>
+          <figcaption>
+            <span class="nome-cor">Verde</span>
+            <span class="codigo">#3D6B47</span>
+            Fundo do link ativo no menu de tela pequena e cor dos subtítulos.
+          </figcaption>
+        </figure>
+        <figure class="cor">
+          <div class="amostra verde-claro"></div>
+          <figcaption>
+            <span class="nome-cor">Verde-claro</span>
+            <span class="codigo">#E3ECE0</span>
+            Fundo das etiquetas de tipo de trilha e de faixas de destaque.
+          </figcaption>
+        </figure>
+        <figure class="cor">
+          <div class="amostra arenito"></div>
+          <figcaption>
+            <span class="nome-cor">Arenito</span>
+            <span class="codigo">#9C5226</span>
+            Cor de destaque: botões, links, contorno de foco e detalhes de borda.
+          </figcaption>
+        </figure>
+        <figure class="cor">
+          <div class="amostra arenito-claro"></div>
+          <figcaption>
+            <span class="nome-cor">Arenito-claro</span>
+            <span class="codigo">#F3E3D3</span>
+            Link da página atual no cabeçalho (wayfinding) e fundo dos botões ao passar o mouse.
+          </figcaption>
+        </figure>
+        <figure class="cor">
+          <div class="amostra areia"></div>
+          <figcaption>
+            <span class="nome-cor">Areia</span>
+            <span class="codigo">#FAF6EE</span>
+            Fundo das páginas.
+          </figcaption>
+        </figure>
+        <figure class="cor">
+          <div class="amostra texto"></div>
+          <figcaption>
+            <span class="nome-cor">Texto</span>
+            <span class="codigo">#1F2A22</span>
+            Cor dos parágrafos e do texto em geral.
+          </figcaption>
+        </figure>
+        <figure class="cor">
+          <div class="amostra texto-suave"></div>
+          <figcaption>
+            <span class="nome-cor">Texto suave</span>
+            <span class="codigo">#4A564D</span>
+            Informações secundárias nos cartões, como cidade, distância e duração.
+          </figcaption>
+        </figure>
+      </div>
+
+      <h3>Contraste dos pares usados</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Texto</th>
+            <th scope="col">Fundo</th>
+            <th scope="col">Contraste</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Branco</td><td>Verde-escuro</td><td>11,38:1</td></tr>
+          <tr><td>Arenito-claro</td><td>Verde-escuro</td><td>9,07:1</td></tr>
+          <tr><td>Texto</td><td>Areia</td><td>13,79:1</td></tr>
+          <tr><td>Verde-escuro</td><td>Areia</td><td>10,56:1</td></tr>
+          <tr><td>Verde</td><td>Areia</td><td>5,74:1</td></tr>
+          <tr><td>Branco</td><td>Verde</td><td>6,19:1</td></tr>
+          <tr><td>Arenito</td><td>Areia</td><td>5,34:1</td></tr>
+          <tr><td>Branco</td><td>Arenito</td><td>5,76:1</td></tr>
+          <tr><td>Verde-escuro</td><td>Verde-claro</td><td>9,40:1</td></tr>
+          <tr><td>Texto suave</td><td>Branco</td><td>7,69:1</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="tipografia">
+      <h2>Tipografia</h2>
+      <p>Duas fontes. Uma serifada de traço grosso, com cara de placa de trilha, para os títulos. Para o resto do texto, a fonte do próprio sistema, que não precisa ser baixada e deixa a página mais leve.</p>
+
+      <div class="fonte">
+        <p class="nome-fonte">Zilla Slab (600 e 700), do Google Fonts</p>
+        <p class="amostra-titulo">Cânion do Guartelá</p>
+        <p>Uso: título principal (h1), títulos de seção (h2 e h3), nome do site no cabeçalho e nome das trilhas nos cartões e na janela de detalhes.</p>
+      </div>
+
+      <div class="fonte">
+        <p class="nome-fonte">Fonte do sistema (system-ui: San Francisco no Mac e iPhone, Segoe UI no Windows, Roboto no Android)</p>
+        <p class="amostra-texto">Passarelas entre as torres de arenito esculpidas pela chuva e pelo vento ao longo de milhões de anos. Vá cedo nos fins de semana.</p>
+        <p>Uso: parágrafos, navegação, botões, formulário, etiquetas e rodapé.</p>
+      </div>
+    </section>
+
+    <section id="wireframe">
+      <h2>Wireframe</h2>
+      <p>Esboços em preto e branco da página inicial, feitos à mão, para tela pequena (celular) e tela grande (desktop).</p>
+      <div class="wireframes">
+        <figure>
+          <img src="images/wireframe-pequeno.jpg" alt="Wireframe da página inicial em tela pequena: cabeçalho com logotipo e botão de menu hambúrguer, imagem principal, caixa com título e botão, trilhas em destaque empilhadas em uma coluna, números do guia, mensagem de visita e rodapé." width="600" height="1313" loading="lazy">
+          <figcaption>Tela pequena</figcaption>
+        </figure>
+        <figure>
+          <img src="images/wireframe-grande.jpg" alt="Wireframe da página inicial em tela grande: cabeçalho com logotipo à esquerda e os links Início, Trilhas e Planeje sua visita à direita, caixa com título e botão, três trilhas em destaque lado a lado, números do guia lado a lado, mensagem de visita e rodapé." width="1000" height="653" loading="lazy">
+          <figcaption>Tela grande</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Yankha &middot; WDD 231 &middot; Ponta Grossa, Paraná</p>
+  </footer>
+</body>
+</html>

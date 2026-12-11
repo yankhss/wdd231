@@ -1,0 +1,267 @@
+:root {
+  --verde-escuro: #24402c;
+  --verde: #3d6b47;
+  --verde-claro: #e3ece0;
+  --arenito: #9c5226;
+  --arenito-claro: #f3e3d3;
+  --areia: #faf6ee;
+  --texto: #1f2a22;
+  --texto-suave: #4a564d;
+  --branco: #ffffff;
+  --borda: #d9d2c3;
+  --fonte-titulo: "Zilla Slab", Georgia, serif;
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--areia);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+header,
+footer {
+  background-color: var(--verde-escuro);
+  color: var(--branco);
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+header h1 {
+  color: var(--branco);
+  margin: 0.25rem 0;
+}
+
+.rotulo {
+  margin: 0;
+  color: var(--arenito-claro);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.subtitulo,
+footer p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  color: var(--verde-escuro);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.2rem;
+}
+
+h2 {
+  font-size: 1.8rem;
+  border-bottom: 3px solid var(--arenito);
+  padding-bottom: 0.3rem;
+}
+
+h3 {
+  color: var(--verde);
+  font-size: 1.35rem;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+.destaque {
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--arenito);
+  margin: 0;
+}
+
+.codigo {
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+}
+
+.cenarios {
+  padding-left: 0;
+}
+
+.cenarios li {
+  list-style: none;
+  background-color: var(--verde-claro);
+  border-left: 5px solid var(--arenito);
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.paleta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.cor {
+  margin: 0;
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.cor figcaption {
+  padding: 0.75rem;
+}
+
+.amostra {
+  height: 80px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.verde-escuro {
+  background-color: var(--verde-escuro);
+}
+
+.verde {
+  background-color: var(--verde);
+}
+
+.verde-claro {
+  background-color: var(--verde-claro);
+}
+
+.arenito {
+  background-color: var(--arenito);
+}
+
+.arenito-claro {
+  background-color: var(--arenito-claro);
+}
+
+.areia {
+  background-color: var(--areia);
+}
+
+.texto {
+  background-color: var(--texto);
+}
+
+.texto-suave {
+  background-color: var(--texto-suave);
+}
+
+.nome-cor,
+.nome-cor + .codigo {
+  display: block;
+}
+
+.nome-cor {
+  font-weight: 700;
+}
+
+.nome-cor + .codigo {
+  margin-bottom: 0.3rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background-color: var(--branco);
+}
+
+th,
+td {
+  border: 1px solid var(--borda);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+th {
+  background-color: var(--verde-escuro);
+  color: var(--branco);
+}
+
+.fonte {
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.nome-fonte {
+  font-weight: 700;
+  color: var(--arenito);
+  margin-top: 0;
+}
+
+.amostra-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--verde-escuro);
+  margin: 0.5rem 0;
+}
+
+.amostra-texto {
+  font-size: 1.15rem;
+  margin: 0.5rem 0;
+}
+
+.wireframes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.wireframes figure {
+  margin: 0;
+  text-align: center;
+}
+
+.wireframes img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--texto);
+  background-color: var(--branco);
+}
+
+.wireframes figure:first-child img {
+  max-width: 320px;
+}
+
+@media (min-width: 40em) {
+  .paleta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64em) {
+  .paleta {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .wireframes {
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+  }
+}
