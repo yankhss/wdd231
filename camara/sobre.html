@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre Ponta Grossa | Câmara de Comércio de Ponta Grossa</title>
+  <meta name="description" content="Conheça Ponta Grossa, nos Campos Gerais do Paraná: dados da cidade e oito lugares para visitar, de Vila Velha ao centro histórico.">
+  <meta name="author" content="Yankha Lindiara Maria Pereira Rodrigues Lima">
+
+  <!-- Metadados para redes sociais (Open Graph / Facebook) -->
+  <meta property="og:title" content="Sobre Ponta Grossa | Câmara de Comércio de Ponta Grossa">
+  <meta property="og:description" content="Dados da cidade e oito lugares para conhecer em Ponta Grossa, nos Campos Gerais do Paraná.">
+  <meta property="og:image" content="https://yankhss.github.io/wdd231/camara/images/og-camara.jpg">
+  <meta property="og:url" content="https://yankhss.github.io/wdd231/camara/sobre.html">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <!-- CSS: normalização primeiro, depois telas pequenas e telas grandes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="styles/telas-pequenas.css">
+  <link rel="stylesheet" href="styles/telas-grandes.css">
+
+  <!-- Script da página (módulo ES: importa os lugares de dados/lugares.mjs) -->
+  <script type="module" src="scripts/sobre.js"></script>
+</head>
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cabecalho">
+    <div class="container cabecalho-interno">
+      <a class="marca" href="index.html">
+        <img src="images/favicon.svg" alt="" width="48" height="48">
+        <span class="marca-nome">Câmara de Comércio <span>de Ponta Grossa, Paraná</span></span>
+      </a>
+      <button class="menu-botao" id="menu-botao" type="button" aria-expanded="false" aria-controls="navegacao" aria-label="Abrir menu">
+        <svg class="icone-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icone-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="navegacao" id="navegacao" aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html" aria-current="page">Sobre</a></li>
+        <li><a href="diretorio.html">Diretório</a></li>
+        <li><a href="associacao.html">Associe-se</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="container">
+    <header class="cabeca-pagina">
+      <h1>Sobre Ponta Grossa</h1>
+      <p>A Princesa dos Campos fica no Segundo Planalto Paranaense, nos Campos Gerais. É a quarta maior cidade do Paraná e cresceu como pouso de tropeiros e, depois, como entroncamento ferroviário.</p>
+    </header>
+
+    <div class="aviso-visita" id="aviso-visita" role="status" hidden>
+      <p id="texto-visita"></p>
+      <button type="button" id="fechar-aviso" class="fechar-aviso" aria-label="Fechar mensagem">&times;</button>
+    </div>
+
+    <section class="numeros-secao" aria-labelledby="titulo-numeros">
+      <h2 id="titulo-numeros">Ponta Grossa em números</h2>
+      <dl class="numeros-cidade">
+        <div><dt>População (Censo 2022)</dt><dd>358.371</dd></div>
+        <div><dt>Área do município</dt><dd>2.044,9 km²</dd></div>
+        <div><dt>PIB per capita (2021)</dt><dd>R$ 54,3 mil</dd></div>
+        <div><dt>Quem nasce aqui é</dt><dd>ponta-grossense</dd></div>
+      </dl>
+      <p class="fonte-dados">Fonte: IBGE Cidades.</p>
+    </section>
+
+    <section class="lugares-secao" aria-labelledby="titulo-lugares">
+      <h2 id="titulo-lugares">Lugares para conhecer</h2>
+      <p class="subtitulo">De arenitos esculpidos pelo tempo a casarões do centro, estes são os passeios que indicamos a quem chega à cidade.</p>
+      <div class="lugares" id="lugares">
+        <p class="carregando">Carregando lugares…</p>
+      </div>
+    </section>
+
+    <dialog id="modal-lugar" class="modal-nivel modal-lugar" aria-labelledby="modal-lugar-titulo">
+      <div class="modal-conteudo">
+        <div id="modal-lugar-conteudo"></div>
+        <button type="button" class="fechar-modal">Fechar</button>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <section>
+        <h2>Câmara de Comércio de Ponta Grossa</h2>
+        <address>
+          Rua Comendador Miró, 100 – Centro<br>
+          Ponta Grossa – PR, 84010-000<br>
+          <a href="tel:+554230000100">(42) 3000-0100</a><br>
+          <a href="mailto:contato@camarapg.example">contato@camarapg.example</a>
+        </address>
+      </section>
+      <section>
+        <h2>Acompanhe</h2>
+        <ul class="redes">
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Sobre este site</h2>
+        <p>Yankha Lindiara Maria Pereira Rodrigues Lima<br>WDD 231 – Front-end Web Development I</p>
+        <p class="aviso">Projeto acadêmico. Empresas e contatos são fictícios.</p>
+      </section>
+    </div>
+    <div class="rodape-base">
+      <div class="container">
+        <p>&copy; <span id="ano-atual">2026</span> Câmara de Comércio de Ponta Grossa</p>
+        <p>Última modificação: <span id="ultima-modificacao"></span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -991,3 +991,167 @@ h3 {
     transition-duration: 1ms !important;
   }
 }
+
+/* ---------- Página Sobre ---------- */
+
+/* Mensagem da última visita */
+.aviso-visita {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  background-color: var(--dourado-claro);
+  border-left: 5px solid var(--dourado);
+  border-radius: 0 var(--raio) var(--raio) 0;
+}
+
+.aviso-visita[hidden] {
+  display: none;
+}
+
+.aviso-visita p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.fechar-aviso {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--raio);
+  background: none;
+  color: var(--tinta);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fechar-aviso:hover {
+  background-color: rgb(20 52 38 / 0.1);
+}
+
+/* Números da cidade */
+.numeros-cidade {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+}
+
+.numeros-cidade div {
+  padding: 1rem;
+  background-color: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.numeros-cidade dt {
+  font-size: 0.875rem;
+  color: var(--cinza-texto);
+}
+
+.numeros-cidade dd {
+  margin: 0.25rem 0 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--araucaria-escuro);
+  overflow-wrap: anywhere;
+}
+
+.lugares-secao {
+  margin-top: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+/* Cartões dos lugares: áreas de grade nomeadas.
+   Telas pequenas (320px a 640px): um cartão embaixo do outro. */
+.lugares {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "lugar1"
+    "lugar2"
+    "lugar3"
+    "lugar4"
+    "lugar5"
+    "lugar6"
+    "lugar7"
+    "lugar8";
+}
+
+.lugar:nth-child(1) { grid-area: lugar1; }
+.lugar:nth-child(2) { grid-area: lugar2; }
+.lugar:nth-child(3) { grid-area: lugar3; }
+.lugar:nth-child(4) { grid-area: lugar4; }
+.lugar:nth-child(5) { grid-area: lugar5; }
+.lugar:nth-child(6) { grid-area: lugar6; }
+.lugar:nth-child(7) { grid-area: lugar7; }
+.lugar:nth-child(8) { grid-area: lugar8; }
+
+.lugar {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background-color: var(--branco);
+  border: 1px solid var(--linha);
+  border-top: 5px solid var(--araucaria);
+  border-radius: var(--raio);
+}
+
+.lugar h2 {
+  margin-bottom: 0.75rem;
+}
+
+.lugar figure {
+  margin: 0 0 0.75rem;
+  overflow: hidden;
+  border-radius: var(--raio);
+}
+
+.lugar img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.lugar address {
+  font-style: normal;
+  font-size: 0.95rem;
+  color: var(--cinza-texto);
+}
+
+.lugar p {
+  margin: 0.75rem 0 1.25rem;
+}
+
+.saiba-mais {
+  align-self: flex-start;
+  margin-top: auto;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  border-radius: var(--raio);
+  background-color: var(--dourado);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.saiba-mais:hover {
+  background-color: #c98f17;
+}
+
+/* Janela "Saiba mais" */
+.modal-lugar {
+  --cor-nivel: var(--araucaria);
+}
+
+.modal-endereco {
+  color: var(--cinza-texto);
+}

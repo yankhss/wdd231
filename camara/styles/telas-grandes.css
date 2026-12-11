@@ -144,3 +144,44 @@
     width: auto;
   }
 }
+
+/* ---------- Página Sobre: cartões dos lugares ---------- */
+
+/* Telas médias (641px a 1024px): dois cartões por linha */
+@media (min-width: 641px) {
+  .numeros-cidade {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .lugares {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "lugar1 lugar2"
+      "lugar3 lugar4"
+      "lugar5 lugar6"
+      "lugar7 lugar8";
+  }
+}
+
+/* Telas grandes (1025px em diante): quatro cartões por linha */
+@media (min-width: 1025px) {
+  .lugares {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "lugar1 lugar2 lugar3 lugar4"
+      "lugar5 lugar6 lugar7 lugar8";
+  }
+}
+
+/* Efeito nas imagens ao passar o mouse.
+   Só em telas a partir de 641px e em aparelhos com mouse (fora do celular). */
+@media (min-width: 641px) and (hover: hover) {
+  .lugar img {
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+
+  .lugar figure:hover img {
+    transform: scale(1.08);
+    filter: saturate(1.4) brightness(1.05);
+  }
+}
